@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071321" />
+  <meta name="description" content="IE Factory Challenge؛ شبیه‌ساز رقابتی تحلیل گلوگاه و بهبود ظرفیت خط تولید برای دانشجویان مهندسی صنایع." />
+  <title>IE Factory Challenge | Think Like an Industrial Engineer</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="صفحه اصلی IE Factory Challenge"><div class="brand-icon">⚙</div><div><strong>IE FACTORY CHALLENGE</strong><small>THINK LIKE AN INDUSTRIAL ENGINEER</small></div></a>
+      <div class="event-pill">INDUSTRIAL ENGINEERING · CHALLENGE MODE</div>
+    </header>
+    <main>
+      <section id="welcome" class="welcome panel">
+        <div class="eyebrow">FACTORY SIMULATION / COMPETITION EDITION</div>
+        <div class="hero-layout"><div class="hero-copy"><h1>مدیریت یک خط تولید،<br><span>تصمیم با توست.</span></h1><p>وارد فضای یک کارخانه شو، داده‌های چهار ایستگاه را تحلیل کن، گلوگاه را پیدا کن و برای افزایش ظرفیت تصمیم بگیر.</p>
+          <div class="welcome-stats"><div><b>04:00</b><small>زمان مسابقه</small></div><div><b>100</b><small>حداکثر امتیاز</small></div><div><b>01</b><small>تلاش رسمی برای هر کد</small></div></div>
+          <button id="enter-btn" class="btn primary">ورود به مسابقه <span>←</span></button>
+          <button id="view-leaderboard" class="btn secondary">مشاهده جدول رتبه‌بندی</button>
+        </div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-gear">⚙</div><div class="hero-tag tag-one">FLOW RATE <b>45 / HR</b></div><div class="hero-tag tag-two">PRODUCTION LINE <b>ACTIVE</b></div></div></div>
+        <div class="leaderboard"><div class="section-heading"><strong>🏆 برترین شرکت‌کنندگان</strong><small>TOP PERFORMERS</small></div><div id="home-leaderboard" class="empty-state">هنوز رکوردی ثبت نشده است؛ اولین نفر باش!</div></div>
+        <div class="welcome-foot"><span>ANALYZE</span><i></i><span>DECIDE</span><i></i><span>IMPROVE</span></div>
+      </section>
+      <section id="registration" class="panel registration hidden">
+        <div class="section-heading"><strong>ثبت‌نام شرکت‌کننده</strong><small>PLAYER REGISTRATION</small></div>
+        <p class="muted-copy">اطلاعاتت را وارد کن. پس از شروع مسابقه، فرم برای شرکت‌کننده بعدی خالی می‌شود.</p>
+        <div class="form-grid"><label>نام<input id="first-name" maxlength="40" autocomplete="off" placeholder="نام"></label><label>نام خانوادگی<input id="last-name" maxlength="40" autocomplete="off" placeholder="نام خانوادگی"></label><label class="wide">کد شرکت‌کننده / دانشجویی<input id="student-id" maxlength="24" autocomplete="off" placeholder="کد یکتا"></label></div>
+        <p id="registration-error" class="error" aria-live="polite"></p><button id="start-btn" class="btn primary">شروع مسابقه <span>←</span></button>
+      </section>
+      <section id="game" class="hidden">
+        <div class="game-toolbar panel"><div><small>شرکت‌کننده</small><strong id="player-name">—</strong></div><div class="timer-wrap"><small>زمان باقی‌مانده</small><strong id="timer">04:00</strong></div><div><small>وضعیت</small><strong><span class="live-dot"></span> در حال تحلیل</strong></div></div>
+        <div class="metrics"><div class="metric panel"><small>تقاضای مشتری</small><strong>50 <i>قطعه / ساعت</i></strong></div><div class="metric panel"><small>خروجی فعلی خط</small><strong id="throughput">45 <i>قطعه / ساعت</i></strong></div><div class="metric panel"><small>موجودی در جریان ساخت</small><strong id="wip">09 <i>قطعه</i></strong></div><div class="metric panel"><small>نسبت تأمین تقاضا</small><strong id="fulfillment">90<i>%</i></strong></div></div>
+        <div class="factory-panel panel"><div class="section-heading"><strong>نمای زنده کارخانه</strong><small>LIVE PRODUCTION FLOOR · 3D</small></div><div id="factory-stage"><div id="loading-scene">در حال آماده‌سازی کارخانه سه‌بعدی…</div><div class="stage-corner">FACTORY / 01</div></div><div class="station-data" id="station-data"></div><div class="scene-hint"><span>●</span> برای چرخش، تصویر را بکش؛ برای زوم از اسکرول استفاده کن. همه ایستگاه‌ها با نمایش بصری یکسان طراحی شده‌اند.</div></div>
+        <div class="decision-grid">
+          <div class="panel decision-card"><div class="step">01 / DIAGNOSE</div><h2>گلوگاه خط تولید را مشخص کن</h2><p>با مقایسه ظرفیت ایستگاه‌ها، مرحله‌ای را انتخاب کن که بیشترین محدودیت را بر خروجی کل خط ایجاد می‌کند.</p><div id="bottleneck-options" class="options"></div></div>
+          <div class="panel decision-card"><div class="step">02 / IMPROVE</div><h2>راهکار بهبود را انتخاب کن</h2><p>با توجه به تقاضای مشتری و شرایط خط، یک تصمیم عملیاتی برای بهبود عملکرد پیشنهاد بده.</p><div id="solution-options" class="options"></div></div>
+          <div class="panel decision-card"><div class="step">03 / FORECAST</div><h2>ظرفیت خط را پیش‌بینی کن</h2><p>پس از اجرای راهکار انتخابی، خروجی نظری خط در ساعت را برآورد کن.</p><div id="forecast-options" class="options forecast-options"></div></div>
+          <div class="panel decision-card"><div class="step">04 / CUSTOMER DEMAND</div><h2>وضعیت تأمین تقاضا</h2><p>با توجه به ظرفیت جدید خط، آیا می‌توان تقاضای ۵۰ قطعه در ساعت را پاسخ داد؟</p><div id="demand-options" class="options"></div></div>
+        </div>
+        <div class="panel explanation-card"><label for="explanation">استدلال مهندسی تو</label><textarea id="explanation" rows="3" maxlength="600" placeholder="در چند جمله توضیح بده چرا این ایستگاه را انتخاب کردی و راهکارت چگونه ظرفیت خط را تغییر می‌دهد…"></textarea><div class="progress-meta"><small>تکمیل تصمیم‌ها</small><small>حداقل ۲۰ نویسه برای توضیح</small></div><div class="progress-track"><span id="progress"></span></div><p id="submit-error" class="error" aria-live="polite"></p><div class="submit-row"><small>پس از ثبت نهایی، امکان تغییر پاسخ‌ها وجود ندارد.</small><button id="submit-decision" class="btn primary">ثبت تصمیم نهایی</button></div></div>
+      </section>
+      <section id="result" class="panel result hidden"><div class="eyebrow">CHALLENGE COMPLETED</div><h2>گزارش عملکرد</h2><p id="result-player"></p><div class="score"><span id="score">—</span><small>/ 100</small></div><div id="result-breakdown"></div><div id="result-feedback" class="result-feedback"></div><div class="judge-panel"><div><b>ارزیابی داور</b><small>امتیاز کیفیت استدلال و توضیح شفاهی (۰ تا ۱۰)</small></div><label class="judge-field"><input id="judge-score" type="number" min="0" max="10" value="0"></label></div><p id="judge-error" class="error" aria-live="polite"></p><button id="confirm-result" class="btn primary">ثبت امتیاز نهایی</button><button id="back-home" class="btn secondary">بازگشت به صفحه اصلی</button></section>
+      <section id="leaderboard" class="panel result hidden"><div class="eyebrow">LIVE RANKING</div><h2>جدول رتبه‌بندی</h2><p class="muted-copy">رکوردها روی همین مرورگر ذخیره می‌شوند.</p><div id="full-leaderboard" class="full-leaderboard"></div><div class="leader-actions"><button id="export-records" class="btn secondary">خروجی Excel / CSV</button><button id="leaderboard-home" class="btn primary">بازگشت</button></div></section>
+    </main>
+    <footer><span>IE FACTORY CHALLENGE</span><i>·</i> INDUSTRIAL ENGINEERING <small>COMPETITION EXPERIENCE</small></footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
